@@ -1,0 +1,37 @@
+# Core RAG stack
+chromadb==0.5.15
+sentence-transformers==3.2.1
+transformers==4.46.3
+torch>=2.6,<3
+
+# LLM client (LM Studio is OpenAI-compatible)
+openai==1.51.2
+tenacity==9.0.0
+
+# Document parsing
+pypdf==5.0.1
+python-docx==1.1.2
+pymupdf==1.24.10
+
+# Sparse retrieval
+rank-bm25==0.2.2
+
+# Data models / config
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-dotenv==1.0.1
+
+# Apps
+streamlit==1.39.0
+fastapi==0.115.2
+uvicorn[standard]==0.32.0
+python-multipart==0.0.12
+
+# PDF export of conversations
+reportlab==4.2.5
+
+# Visualisation (eval reports)
+plotly==5.24.1
+
+# Logging
+python-json-logger==2.0.7

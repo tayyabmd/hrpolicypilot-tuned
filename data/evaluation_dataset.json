@@ -1,0 +1,4 @@
+{
+  "schema_ref": "src/policypilot/evaluation/test_cases.json",
+  "note": "The authoritative test set lives in src/policypilot/evaluation/test_cases.json so it ships inside the installable package. This file is a convenience pointer for reviewers who only browse the data/ directory."
+}

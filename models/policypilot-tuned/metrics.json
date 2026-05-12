@@ -1,0 +1,12 @@
+{
+  "examples": 60,
+  "epochs": 3,
+  "device": "mps",
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "learning_rate": 0.0002,
+  "batch_size": 4,
+  "gradient_accumulation_steps": 2,
+  "train_runtime_seconds": 1291.6793670654297,
+  "train_loss": 2.2240846639587764
+}

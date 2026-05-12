@@ -1,0 +1,67 @@
+# PolicyPilot — local deployment.
+#
+# LM Studio runs on the host (not in Docker). Containers reach it via
+# host.docker.internal:1234, which is wired up by the `extra_hosts` block below.
+# On Linux, Docker Desktop translates host-gateway transparently.
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: policypilot:0.1.0
+    container_name: policypilot-api
+    command: ["uvicorn", "apps.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file: .env
+    environment:
+      LM_STUDIO_BASE_URL: http://host.docker.internal:1234/v1
+      CHROMA_PERSIST_DIR: /data/chroma_db
+      AUDIT_LOG_PATH: /data/logs/audit.jsonl
+      LOG_FILE: /data/logs/policypilot.log
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - chroma:/data/chroma_db
+      - logs:/data/logs
+      - ./data:/app/data:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+
+  ui:
+    image: policypilot:0.1.0
+    container_name: policypilot-ui
+    depends_on:
+      - api
+    command:
+      - "streamlit"
+      - "run"
+      - "apps/streamlit_app.py"
+      - "--server.address=0.0.0.0"
+      - "--server.port=8501"
+      - "--server.headless=true"
+    env_file: .env
+    environment:
+      LM_STUDIO_BASE_URL: http://host.docker.internal:1234/v1
+      CHROMA_PERSIST_DIR: /data/chroma_db
+      AUDIT_LOG_PATH: /data/logs/audit.jsonl
+      LOG_FILE: /data/logs/policypilot.log
+    ports:
+      - "8501:8501"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - chroma:/data/chroma_db
+      - logs:/data/logs
+      - ./data:/app/data:ro
+    restart: unless-stopped
+
+volumes:
+  chroma:
+  logs:
