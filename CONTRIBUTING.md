@@ -29,18 +29,4 @@ pytest --cov=src/policypilot
 
 CI runs the same commands plus the RAGAS evaluation on PRs that touch retrieval or generation.
 
-## Adding a new feature
 
-1. Open an issue describing the use case.
-2. Add or update Pydantic models in `src/policypilot/models/` first — these are the contract.
-3. Implement behind the existing module boundaries (don't cross-import between `ingestion/`, `retrieval/`, `generation/`).
-4. Add unit tests under `tests/unit/` and, if the feature affects an end-to-end path, an integration test under `tests/integration/`.
-5. Update `README.md` and `CHANGELOG.md` (under `## [Unreleased]`).
-
-## Reporting security issues
-
-Email the maintainer privately rather than filing a public issue.
-
-## Code of conduct
-
-Be respectful. Assume good intent. No harassment, no discrimination.
